@@ -1,4 +1,5 @@
-const urlCsv = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA0QJHdVv2OVZ9OwN6WwIH77io-xM4WymzfVj-8CzrYfsTrZJJcZRfTxkrS8QAiGtTaJVWaF5lDi9E/pub?gid=0&single=true&output=csv";
+const urlCsv =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA0QJHdVv2OVZ9OwN6WwIH77io-xM4WymzfVj-8CzrYfsTrZJJcZRfTxkrS8QAiGtTaJVWaF5lDi9E/pub?gid=0&single=true&output=csv";
 
 const listaNotizie = document.querySelector("#lista-notizie");
 const statoNotizie = document.querySelector("#stato-notizie");
@@ -24,7 +25,7 @@ Papa.parse(urlCsv, {
 
   complete: (risultato) => {
     const notizie = risultato.data
-      .filter((notizia) => notizia.title && notizia.link && notizia.date)
+      .filter((notizia) => notizia.titolo && notizia.link && notizia.data)
       .slice(0, 5);
 
     if (risultato.errors.length > 0 || notizie.length === 0) {
@@ -37,12 +38,12 @@ Papa.parse(urlCsv, {
       const elemento = document.createElement("li");
 
       const data = document.createElement("time");
-      data.textContent = formattaData(notizia.date);
-      data.dateTime = notizia.date;
+      data.textContent = formattaData(notizia.data);
+      data.dateTime = notizia.data;
 
       const titolo = document.createElement("a");
       titolo.href = notizia.link;
-      titolo.textContent = notizia.title;
+      titolo.textContent = notizia.titolo;
       titolo.target = "_blank";
       titolo.rel = "noopener noreferrer";
 
