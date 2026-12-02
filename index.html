@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segnale — Festival di design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Redaction+35&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Segnale<span>Festival di design</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="programma.html">Programma</a>
+        <a href="info.html">Info e luoghi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto" class="container">
+    <section class="intro">
+      <p class="eyebrow">12–13 giugno · Torino · Festival immaginario</p>
+      <h1 id="titolo-home">Il design lascia un segnale.</h1>
+      <p class="lead">Due giorni per incontrare persone, esplorare materiali e guardare la città con occhi nuovi.</p>
+      <p class="reading-text">Segnale è un festival immaginario dedicato al design e alla comunicazione visiva. Incontri, laboratori e mostre mettono in dialogo idee, oggetti e spazi. Non servono conoscenze specialistiche: basta la curiosità.</p>
+      <a class="button-link" href="programma.html">Esplora il programma</a>
+    </section>
+
+    <section class="content-section">
+      <p class="eyebrow">Idee da incontrare</p>
+      <h2 id="titolo-festival">Sei appuntamenti, tre luoghi.</h2>
+      <p class="reading-text">Il venerdì esploriamo lettere, materiali e immagini. Il sabato lavoriamo su oggetti, mappe e progetti condivisi. Nel Programma trovi orari, sedi e descrizioni.</p>
+      <img class="festival-image" src="assets/festival.svg" alt="Composizione geometrica di cerchi e rettangoli nei colori del festival" width="1200" height="600">
+    </section>
+
+    <section class="content-section">
+      <h2 id="titolo-luoghi">I luoghi</h2>
+      <ul class="venues">
+        <li><strong>Officina Nord — Sede centrale:</strong> incontri e progetti condivisi.</li>
+        <li><strong>Spazio Forma — Sede al Valentino:</strong> laboratori e sperimentazioni.</li>
+        <li><strong>Cortile Comune — Sede di Mirafiori:</strong> mostre e percorsi.</li>
+      </ul>
+      <p><a href="info.html">Scopri le sedi e come arrivare</a></p>
+      <p class="reading-text">Festival ed eventi sono immaginari. I nomi degli spazi sono di fantasia; le sedi del Politecnico sono riferimenti geografici per questo progetto didattico. Non si tratta di un evento reale.</p>
+    </section>
+        <section class="content-section" aria-labelledby="titolo-notizie">
+      <p class="eyebrow">Dalla città</p>
+      <h2 id="titolo-notizie">Notizie da Torino</h2>
+
+      <p id="stato-notizie" role="status" aria-live="polite">
+        Caricamento delle notizie…
+      </p>
+      <ul class="news-list" id="lista-notizie"></ul>
+
+      <p class="reading-text">
+        Notizie dal feed RSS di ANSA Piemonte. I contenuti appartengono ad ANSA.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Segnale · Progetto didattico · Festival immaginario</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="notizie.js"></script>
+</body>
+</html>
