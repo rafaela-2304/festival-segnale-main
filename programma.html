@@ -1,14 +1,13 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Programma — Segnale</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Redaction+35&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -33,13 +32,13 @@
 
     <section class="content-section">
       <h2 id="titolo-eventi">Gli appuntamenti</h2>
-      <p id="stato-programma" role="status" aria-live="polite">Caricamento degli eventi…</p>
-      <div class="event-grid" id="event-grid"></div>
+      <p id="messaggio">Caricamento del programma…</p>
+      <div class="event-grid" id="elenco-eventi"></div>
     </section>
-
   </main>
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
-<script src="programma.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="programma.js"></script>
 </body>
 </html>
