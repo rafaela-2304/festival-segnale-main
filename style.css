@@ -418,3 +418,6 @@ button:focus {
   color: var(--colore-verde);
   font-size: 0.875rem;
 }
+#mappa-sedi {
+  height: 380px;
+}

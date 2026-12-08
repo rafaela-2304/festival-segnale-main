@@ -88,7 +88,54 @@ function creaSchedaSede(sede, eventiSede) {
 
   return articolo;
 }
+function creaMappa(sedi) {
+  const sediConCoordinate = sedi.filter(sede =>
+    Number.isFinite(Number(sede.latitudine)) &&
+    Number.isFinite(Number(sede.longitudine))
+  );
 
+  if (sediConCoordinate.length === 0) return;
+
+  const mappa = L.map('mappa-sedi');
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(mappa);
+
+  const punti = [];
+
+  for (const sede of sediConCoordinate) {
+    const latitudine = Number(sede.latitudine);
+    const longitudine = Number(sede.longitudine);
+    const punto = [latitudine, longitudine];
+
+    punti.push(punto);
+
+    const marcatore = L.marker(punto).addTo(mappa);
+
+    // Usa textContent invece di inserire i dati come HTML.
+    const popup = document.createElement('div');
+    const nome = document.createElement('strong');
+    nome.textContent = sede.nome || 'Sede';
+    popup.appendChild(nome);
+
+    if (sede.indirizzo) {
+      const indirizzo = document.createElement('div');
+      indirizzo.textContent = sede.indirizzo;
+      popup.appendChild(indirizzo);
+    }
+
+    marcatore.bindPopup(popup);
+  }
+
+  if (punti.length === 1) {
+    mappa.setView(punti[0], 15);
+  } else {
+    mappa.fitBounds(punti, { padding: [24, 24] });
+  }
+}
 async function attendiImmagini(immagini) {
   await Promise.all(immagini.map(async immagine => {
     if (immagine.complete) {
@@ -132,6 +179,8 @@ async function caricaSedi() {
 
     const sedi = risultatoSedi.data ?? [];
     const eventi = risultatoEventi.data ?? [];
+
+creaMappa(sedi);
 
     if (sedi.length === 0) {
       messaggioGalleria.textContent = 'Nessuna sede disponibile.';
